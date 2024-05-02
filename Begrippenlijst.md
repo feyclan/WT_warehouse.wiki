@@ -20,5 +20,5 @@
 * Surrogate Key: A new PK in the DWH because the original PK from the source is not good enough. (the original PK could be a “natural Key”)
 * Facts vs Dimension: to be understood. 
 
-![DWH Pipeline](https://github.com/feyclan/WT_warehouse/assets/49649980/2b0c6c17-7d1c-45e5-8a52-bf707f792320)
+![DWH Pipeline (1)](https://github.com/feyclan/WT_warehouse/assets/49649980/77958eaa-bcc5-4009-85b8-a1e12baf5129)
 
