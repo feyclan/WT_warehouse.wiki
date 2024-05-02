@@ -10,11 +10,11 @@
 * OLAP: Online Analytical Processing. Is built AFTER the DWH
 * ERD: Entity Relationship Diagram
 * Types of schemes: There are two main ways to structure dimensional data. (Q: is it really true this only applies to dimensional data, or does it also apply to facts?)
-> Star schema: Non-hierarchical structure to represent dimensionality in DWH. Contains one single large table. This is typically NOT normalised.
-> Snowflake schema: Hierarchical structure to represent dimensionality in DHW. This is typically normalised. Typically has many subtables which use FKs to refer to parent tables. Think subclasses. 
+    * Star schema: Non-hierarchical structure to represent dimensionality in DWH. Contains one single large table. This is typically NOT normalised.
+    * Snowflake schema: Hierarchical structure to represent dimensionality in DHW. This is typically normalised. Typically has many subtables which use FKs to refer to parent tables. Think subclasses. 
 * Staging layer: A temporary storage area (a landing area) while ETL is performed. Could persistent or non-persistent:
-> Persistent: incoming source data is stored permanently or until explicitly deleted. 
-> Non-persistent: data is stored temporarily and is not retained beyond the duration of the ETL process. Once data is loaded into the target system or processed through the ETL pipeline, it is deleted or discarded from the staging area.
+    * Persistent: incoming source data is stored permanently or until explicitly deleted. 
+    * Non-persistent: data is stored temporarily and is not retained beyond the duration of the ETL process. Once data is loaded into the target system or processed through the ETL pipeline, it is deleted or discarded from the staging area.
 * ODB: Operational Database: what is accessed by the back-end. Typically is a source for the DWH.
 * OLTP: Operational Transactional Database. A type of ODB.
 * Surrogate Key: A new PK in the DWH because the original PK from the source is not good enough. (the original PK could be a “natural Key”)
