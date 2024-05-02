@@ -1,8 +1,8 @@
 **Terminology**
 * DWH: Data Warehouse. A data warehouse is a centralised repository for storing large volumes of structured, semi-structured, and unstructured data from various sources. It is designed to support reporting, analytics, and data visualisation. Data warehouses are typically used for historical analysis and decision-making processes.
 * ETL: Extract, Transform & Load. A process used to extract data from various sources, transform it into a suitable format, and load it into the data warehouse. Extraction involves retrieval of data from different data sources. Transformation involves the cleaning, aggregation and conversion of data. Loading involves inserting the transformed data into the target system, e.g. a DWH.
-> Initial ETL: one time (e.g. before launching the DWH)
-> Incremental ETL: Refreshing/updating new data with a certain frequency
+    * Initial ETL: one time (e.g. before launching the DWH)
+    * Incremental ETL: Refreshing/updating new data with a certain frequency
 * DB: Database. May be a relational database. May or may not be normalised.
 * Power BI: Power Business Intelligence. A tool for analytics. Is sourced by a DWH or DM.
 * DM: Data Mart. A specialised type of DW for a specified purpose. Typically has fewer sources. Could be sourced from a DWH (dependent), but could also be independent.
