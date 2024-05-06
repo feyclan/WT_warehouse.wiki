@@ -19,5 +19,6 @@
     * Star schema: Non-hierarchical structure to represent dimensionality in DWH. Contains one single large table. This is typically NOT normalised.
     * Snowflake schema: Hierarchical structure to represent dimensionality in DHW. This is typically normalised. Typically has many subtables which use FKs to refer to parent tables. Think subclasses. 
 
-![DWH Pipeline (1)](https://github.com/feyclan/WT_warehouse/assets/49649980/77958eaa-bcc5-4009-85b8-a1e12baf5129)
+![DWH Pipeline (2)](https://github.com/feyclan/WT_warehouse/assets/49649980/ce412803-bb2b-4f24-a1fe-e4fe25458103)
+
 
