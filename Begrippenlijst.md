@@ -18,6 +18,10 @@
 * Types of schemas: There are two main ways to structure DWHs:
     * Star schema: Non-hierarchical structure to represent dimensionality in DWH. Contains one single large table. This is typically NOT normalised.
     * Snowflake schema: Hierarchical structure to represent dimensionality in DHW. This is typically normalised. Typically has many subtables which use FKs to refer to parent tables. Think subclasses. 
+* Raw, Silver vs Gold layer. Please add if you understand it better than yours truly.
+    * Bronze: landing area. structure corresponds to souce. quick data catpure.  
+    * Silver: matched, merged, conformored, augmented and cleansed. enterprise view. integrates multiple sources. "facilitates ML/data science"
+    * Gold: project specific. de-normalised. read-optimised with fewer joins.
 
 ![DWH Pipeline (2)](https://github.com/feyclan/WT_warehouse/assets/49649980/ce412803-bb2b-4f24-a1fe-e4fe25458103)
 
