@@ -6,6 +6,7 @@
 * ETL: Extract, Transform & Load. A process used to extract data from various sources, transform it into a suitable format, and load it into the data warehouse. Extraction involves retrieval of data from different data sources. Transformation involves the cleaning, aggregation and conversion of data. Loading involves inserting the transformed data into the target system, e.g. a DWH. Dimension tables are updated BEFORE fact tables, but sometimes parallelisation may be possible.
     * Initial ETL: one time (e.g. before launching the DWH)
     * Incremental ETL: Refreshing/updating new data with a certain frequency
+
 ETL is performed in the following order 
 1. Add new rows to dimension tables
 * Power BI: Power Business Intelligence. A tool for analytics. Is sourced by a DWH or DM.
