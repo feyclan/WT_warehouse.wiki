@@ -3,11 +3,6 @@
 * DWH: Data Warehouse. A data warehouse is a centralised repository for storing large volumes of structured, semi-structured, and unstructured data from various sources. It is designed to support reporting, analytics, and data visualisation. Data warehouses are typically used for historical analysis and decision-making processes. Its database structure is typically OLAP-style.
 * OLAP: Online Analytical Processing: a form of database structuring that is less normalised than the typical RDB. It contains fewer tables with more columns which makes it better optimised for analysis (but less so for operations)
 * OLTP: Online transactional proces: A database structure that is normalsied with many small tables. This reduces redundancy, storage space and makes it easy to update data. This makes it efficient for operations. However, it is poorly optimised for analytics.
-* ETL: Extract, Transform & Load. A process used to extract data from various sources, transform it into a suitable format, and load it into the data warehouse. Extraction involves retrieval of data from different data sources. Transformation involves the cleaning, aggregation and conversion of data. Loading involves inserting the transformed data into the target system, e.g. a DWH. Dimension tables are updated BEFORE fact tables, but sometimes parallelisation may be possible.
-    * Initial ETL: one time (e.g. before launching the DWH)
-    * Incremental ETL: Refreshing/updating new data with a certain frequency
-ETL is performed in the following order 
-    * Add new rows to dimension tables
 * Power BI: Power Business Intelligence. A tool for analytics. Is sourced by a DWH or DM.
 * DM: Data Mart. A specialised type of DW for a specified purpose. Typically has fewer sources. Could be sourced from a DWH (dependent), but could also be independent.
 * DL: Data Lake. Unlike a DWH, which stores data that is processed and structured, a DL stores data in its original format until it is needed for analysis. A DWH typically involves ETL, whereas a DL typically involves ELT (Extract, Load & Transform).
@@ -30,6 +25,15 @@ ETL is performed in the following order
     * Type 3: Add a new column for the updated data. Only allows a limited number of updates, when the changes occur at the same time. Typically used for reorganisations. If you get 4 or 5 columns to indicate the changing history, it might be better to switch back to type 2 history tracking.
 These may be used concurrently for differing types of history tracking.
 * Change Data Capture. DB records have timestamps indicating when it was last changed. Use this to select the data for importing to the bronze (raw) layer of the DWH. In DB logs, a column with a date-time may be used.
+* ETL: Extract, Transform & Load. A process used to extract data from various sources, transform it into a suitable format, and load it into the data warehouse. Extraction involves retrieval of data from different data sources. Transformation involves the cleaning, aggregation and conversion of data. Loading involves inserting the transformed data into the target system, e.g. a DWH. 
+    * Initial ETL: one time (e.g. before launching the DWH)
+    * Incremental ETL: Refreshing/updating new data with a certain frequency
+* Incremental ETL is performed in the following order (dimension tables are updated BEFORE fact tables, but sometimes parallelisation may be possible):
+    * Find the data with some sort of "Change Data Capture"
+    * Add new rows to dimension tables.
+    * Type 1 SCD changes. If this is an error change, you may want to make the change in multiple rows (due to type 2 SCD's) with the same natural key. 
+    * Type 2 SCD changes. appending rows.
+    * Fact tables. These should use surrogate keys, but if type 2 SCD is used, we need to use the transaction date-time to out find which version of a certain natural key need to be used. Again NB: distinct surrogate keys in a fact table may refer to different versions of the same instance (i.e. natural key in a dimension table).
 
 ![DWH Pipeline (2)](https://github.com/feyclan/WT_warehouse/assets/49649980/ce412803-bb2b-4f24-a1fe-e4fe25458103)
 
