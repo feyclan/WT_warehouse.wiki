@@ -14,7 +14,7 @@
     * Persistent: incoming source data is stored permanently or until explicitly deleted. 
     * Non-persistent: data is stored temporarily and is not retained beyond the duration of the ETL process. Once data is loaded into the target system or processed through the ETL pipeline, it is deleted or discarded from the staging area.
 * Surrogate Key: A new PK in the DWH because the original PK from the source is not good enough. (the original PK could be a “natural Key”)
-* Facts vs Dimension: A fast is "transactional. A Dimension is a context to a fact. A fact is at the centre of snowflake and start diagrams, surrounded by dimensions. It is the dimensions that may thus be hierarchical.
+* Facts vs Dimension: A fact is "transactional". A Dimension is a context to a fact. A fact is at the centre of snowflake and star diagrams, surrounded by dimensions. It is the dimensions that may thus be hierarchical.
 * Types of schemas: There are two main ways to structure DWHs:
     * Star schema: Non-hierarchical structure to represent dimensionality in DWH. Contains one single large table. This is typically NOT normalised.
     * Snowflake schema: Hierarchical structure to represent dimensionality in DHW. This is typically normalised. Typically has many subtables which use FKs to refer to parent tables. Think subclasses. 
