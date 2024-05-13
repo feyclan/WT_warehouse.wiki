@@ -22,6 +22,10 @@
     * Bronze: landing area. structure corresponds to souce. quick data catpure.  
     * Silver: matched, merged, conformored, augmented and cleansed. enterprise view. integrates multiple sources. "facilitates ML/data science". (Q: the star or snowflake schema exists in this layer, but not in the gold layer?)
     * Gold: project specific. de-normalised. read-optimised with fewer joins.
+* Slowly changing dimension: How do we deal with dimension tables records that are changing over time? There are three basic models (which may be used concurrently for difering types of history tracking):
+    * Type 1: Simply replace the data in the DB. Use an SQL Update command. This does not retain any history of the dimension, but it is very simple and useful if the goal is simply to correct errors.
+    * Type 2: Does not change existing rows, but instead add a new row. This keeps all the history. To keep track of which is the current version, we add either one column with a boolean, or a two date-time columns which indicate when that row is in effect. NB: The new row will have a new surrogate key, even if the natural ID from an OLTP might be identical. distinct surrogate keys may thus refer to the same instance of a dimensions (e.g. individual people in a customer DB).
+    * Type 3: Add a new column for the updated data. Only allows a limited number of updates, when the changes occur at the same time. Typically used for reorganisations. If you get 4 or 5 columns to indicate the changing history, it might be better to switch back to type 2 history tracking.
 
 ![DWH Pipeline (2)](https://github.com/feyclan/WT_warehouse/assets/49649980/ce412803-bb2b-4f24-a1fe-e4fe25458103)
 
