@@ -8,7 +8,7 @@
     * Incremental ETL: Refreshing/updating new data with a certain frequency
 
 ETL is performed in the following order 
-1. Add new rows to dimension tables
+    * Add new rows to dimension tables
 * Power BI: Power Business Intelligence. A tool for analytics. Is sourced by a DWH or DM.
 * DM: Data Mart. A specialised type of DW for a specified purpose. Typically has fewer sources. Could be sourced from a DWH (dependent), but could also be independent.
 * DL: Data Lake. Unlike a DWH, which stores data that is processed and structured, a DL stores data in its original format until it is needed for analysis. A DWH typically involves ETL, whereas a DL typically involves ELT (Extract, Load & Transform).
